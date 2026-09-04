@@ -1,7 +1,6 @@
 # Loca
 
-Local HTTPS domains for macOS. The [README](https://github.com/jacksonmafra-umain/loca)
-covers getting started in a page; everything longer lives here.
+Local HTTPS domains for macOS. The [README](https://github.com/jacksonmafra-umain/loca) covers getting started in a page; everything longer lives here.
 
 ## Pages
 
@@ -16,17 +15,13 @@ covers getting started in a page; everything longer lives here.
 
 ## In one paragraph
 
-`.test` is reserved by RFC 6761 and can never resolve publicly. A resolver entry
-sends every `.test` lookup to a DNS responder on `127.0.0.1:53531` that answers
-everything with loopback — which is why subdomains work at any depth without
-being registered. A bundled Caddy holds ports 80 and 443, reverse-proxies each
-domain to its port, and issues certificates from a local authority. One
-`launchd` agent per project runs your dev server in your login session, so it
-gets your `PATH`, your nvm, and your Keychain.
+`.test` is reserved by RFC 6761 and can never resolve publicly. A resolver entry sends every `.test` lookup to a DNS responder on `127.0.0.1:53531` that answers everything with loopback — which is why subdomains work at any depth without
+being registered.
+A bundled Caddy holds ports 80 and 443, reverse-proxies each domain to its port, and issues certificates from a local authority. 
+One `launchd` agent per project runs your dev server in your login session, so it gets your `PATH`, your nvm, and your Keychain.
 
-Only one component runs as root: a helper daemon that binds the two privileged
-ports and owns the resolver file. The GUI, the port inspector, and your servers
-all run as you.
+Only one component runs as root: a helper daemon that binds the two privileged ports and owns the resolver file. 
+The GUI, the port inspector, and your servers all run as you.
 
 ---
 
