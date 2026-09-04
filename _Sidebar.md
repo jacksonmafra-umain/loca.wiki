@@ -6,6 +6,7 @@
 - [Troubleshooting](Troubleshooting)
 - [Command line](Command-line)
 - [Architecture](Architecture)
+- [Distribution](Distribution)
 - [Uninstalling](Uninstalling)
 
 ---
