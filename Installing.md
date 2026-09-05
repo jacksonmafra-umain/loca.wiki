@@ -1,5 +1,33 @@
 # Installing
 
+Two ways in: download the disk image, or build it. The download is quicker and
+costs you one command that weakens a macOS check; building costs a toolchain
+and nothing else.
+
+## Downloading a release
+
+The latest disk image is on the
+[Releases page](https://github.com/jacksonmafra-umain/loca/releases/latest).
+Open it and drag Loca to Applications — it has to end up there, because
+`SMAppService` will not register a root daemon from a folder you can write to
+without authenticating.
+
+macOS will then refuse to open it, usually saying Loca "is damaged". It is not.
+The build is signed with an Apple Development certificate, which is valid on
+the machine that made it and meaningless everywhere else, and there is no
+notarization ticket to make up the difference. Clear the quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Loca.app
+```
+
+Know what that costs: macOS stops checking that app's signature, so you are
+trusting the download rather than Apple's chain. Check the image's SHA-256
+against the one in the release notes before you do it, or build from source
+instead.
+
+The image is arm64 only. On an Intel Mac, build it.
+
 ## Requirements
 
 - macOS 14 or later
@@ -20,19 +48,19 @@ make app SIGN_ID="Apple Development: you (XXXXXXXXXX)"
 
 `make identity` prints the one that will be used.
 
-## Why you build it yourself
+## Why building is still the recommendation
 
-Loca is **not notarized**. It is signed with a local development certificate and
-the source is public, which means you build it. That is deliberate:
-notarization is weeks of work that is not the product, and a tool that binds
-privileged ports and installs a certificate authority is one you should be able
-to read before you run.
+Loca is **not notarized**. A tool that binds privileged ports and installs a
+certificate authority is one you should be able to read before you run, and
+building it is how the source stops being something you take on faith. It also
+skips the quarantine step entirely, since a build signed on your own machine is
+one macOS already trusts there.
 
 ## Build
 
 ```sh
 make vendor-caddy     # downloads Caddy 2.11.4 and verifies its SHA-256
-make test             # 195 tests, no root and no Caddy needed
+make test             # 236 tests, no root and no Caddy needed
 make app              # assembles and signs build/Loca.app
 make install          # copies it to /Applications and launches it
 ```

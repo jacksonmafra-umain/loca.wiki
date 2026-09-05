@@ -17,7 +17,7 @@ Three targets:
 - **`LocaCore`** — a pure library holding every piece of logic worth testing:
   models, validation, Caddyfile and plist generation, the `lsof`, `launchctl`
   and Docker parsers, project detection, a DNS wire codec. It imports nothing
-  but Foundation, which is what lets its 195 tests run anywhere without root, a
+  but Foundation, which is what lets its 236 tests run anywhere without root, a
   Keychain prompt, or a Caddy binary.
 - **`LocaHelper`** — the root daemon.
 - **`LocaApp`** — the unsandboxed SwiftUI app.

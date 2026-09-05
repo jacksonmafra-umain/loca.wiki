@@ -11,7 +11,7 @@ Local HTTPS domains for macOS. The [README](https://github.com/jacksonmafra-umai
 | [Troubleshooting](Troubleshooting) | Every failure mode, with the symptom you would actually see |
 | [Command line](Command-line) | Every flag on the app binary |
 | [Architecture](Architecture) | How it works, and why it is built this way |
-| [Distribution](Distribution) | Packaging, notarization, and why there is no download |
+| [Distribution](Distribution) | Packaging the disk image, and what notarization would take |
 | [Uninstalling](Uninstalling) | What gets removed, in what order, and what is deliberately left |
 
 ## In one paragraph

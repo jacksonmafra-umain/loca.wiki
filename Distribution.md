@@ -29,8 +29,9 @@ spctl --assess --type exec --verbose=2 build/Loca.app
 # build/Loca.app: rejected
 ```
 
-That is expected, and it is why the README tells people to build Loca
-themselves rather than offering a download.
+That is expected. A disk image is published anyway, because a tester who
+cannot build Swift still deserves a way to try it — the section below says
+exactly what they will hit and what it costs them to get past it.
 
 ## Packaging
 
@@ -100,7 +101,39 @@ The moment a Developer ID certificate exists and `make notarize` produces
 something worth handing out, that trade changes and Sparkle becomes worth
 adding. Not before.
 
-## Why Loca is not distributed as a download
+## Handing the DMG to a tester
+
+Each release attaches `Loca-<version>.dmg` to the
+[Releases page](https://github.com/jacksonmafra-umain/loca/releases). It is
+signed, not notarized, so this is what a tester actually goes through:
+
+1. They download the image, open it, and drag Loca to Applications.
+2. macOS refuses to open it — usually with "Loca is damaged and can't be
+   opened", which is Gatekeeper's wording for *this signature means nothing to
+   me*, not a corrupted download.
+3. They clear the quarantine flag:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Loca.app
+   ```
+
+Step 3 is the whole cost of not being notarized, and it is not a small ask: it
+tells macOS to stop checking that app's signature, so the tester is trusting
+the download instead of Apple's chain. Publish the image's SHA-256 next to it
+so that trust has something to rest on:
+
+```sh
+shasum -a 256 build/Loca-<version>.dmg
+```
+
+Say all of this in the release notes rather than letting someone meet it cold.
+A build that opens with no ceremony needs a Developer ID certificate and
+`make notarize`, and until then honesty is the substitute.
+
+The image is arm64 only, because `swift build` targets the host architecture.
+An Intel Mac has to build from source.
+
+## Why building from source stays the recommendation
 
 Loca binds privileged ports, installs a resolver entry, and asks you to trust a
 certificate authority. Those are reasonable things for a local development tool
@@ -109,5 +142,5 @@ of before running.
 
 Notarization would make the download convenient. It would not make it more
 inspectable, and the source being public is what actually makes this safe to
-run. So the requirement to build it yourself is a feature for as long as the
-project stays small.
+run. The download is there for people evaluating Loca; building it is still the
+right way to run it.
