@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installing](Installing)
 - [Adding domains](Adding-domains)
+- [Public tunnels](Public-tunnels)
 - [Troubleshooting](Troubleshooting)
 - [Command line](Command-line)
 - [Architecture](Architecture)

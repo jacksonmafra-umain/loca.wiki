@@ -8,6 +8,7 @@ Local HTTPS domains for macOS. The [README](https://github.com/jacksonmafra-umai
 | --- | --- |
 | [Installing](Installing) | Requirements, building, signing, the three first-run steps |
 | [Adding domains](Adding-domains) | What the detector reads, and what it does with it |
+| [Public tunnels](Public-tunnels) | Sharing a domain or a port with cloudflared or ngrok |
 | [Troubleshooting](Troubleshooting) | Every failure mode, with the symptom you would actually see |
 | [Command line](Command-line) | Every flag on the app binary |
 | [Architecture](Architecture) | How it works, and why it is built this way |

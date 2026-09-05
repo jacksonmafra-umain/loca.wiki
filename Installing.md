@@ -60,7 +60,7 @@ one macOS already trusts there.
 
 ```sh
 make vendor-caddy     # downloads Caddy 2.11.4 and verifies its SHA-256
-make test             # 236 tests, no root and no Caddy needed
+make test             # 261 tests, no root and no Caddy needed
 make app              # assembles and signs build/Loca.app
 make install          # copies it to /Applications and launches it
 ```
